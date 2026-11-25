@@ -1,4 +1,4 @@
-import { boolean, date, jsonb, pgTable, primaryKey, text, timestamp, uuid } from "drizzle-orm/pg-core";
+import { boolean, date, jsonb, pgTable, primaryKey, real, text, timestamp, uuid } from "drizzle-orm/pg-core";
 
 export const users = pgTable("users", {
   id: uuid("id").primaryKey().defaultRandom(),
@@ -57,3 +57,11 @@ export const mealTicks = pgTable(
   },
   (t) => [primaryKey({ columns: [t.userId, t.day, t.meal] })],
 );
+
+export const weightLogs = pgTable("weight_logs", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  userId: uuid("user_id").notNull().references(() => users.id),
+  kg: real("kg").notNull(),
+  waistCm: real("waist_cm"),
+  loggedAt: timestamp("logged_at", { withTimezone: true }).notNull().defaultNow(),
+});
