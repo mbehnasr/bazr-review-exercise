@@ -1,0 +1,30 @@
+/* Every colour. Tailwind's default palette is switched off, so bg-red-500 does not exist here. */
+
+@import "tailwindcss";
+
+:root {
+  --bg: #f7f4ee;
+  --surface: #ffffff;
+  --ink: #1f2a1f;
+  --muted: #6b7266;
+  --line: #e3ddd2;
+  --brand: #3f6b3a;
+  --on-brand: #ffffff;
+  --up: #9a6b1f;
+  --down: #3f6b3a;
+  --danger: #a3362b;
+}
+
+@theme {
+  --color-*: initial;
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-brand: var(--brand);
+  --color-on-brand: var(--on-brand);
+  --color-up: var(--up);
+  --color-down: var(--down);
+  --color-danger: var(--danger);
+}

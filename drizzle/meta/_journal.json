@@ -1,0 +1,10 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    { "idx": 0, "version": "7", "when": 1761902400000, "tag": "0000_init", "breakpoints": true },
+    { "idx": 1, "version": "7", "when": 1761988800000, "tag": "0001_tasks", "breakpoints": true },
+    { "idx": 2, "version": "7", "when": 1763193600000, "tag": "0002_diet_plans", "breakpoints": true },
+    { "idx": 3, "version": "7", "when": 1764230400000, "tag": "0003_meal_ticks", "breakpoints": true }
+  ]
+}
