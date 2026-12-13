@@ -1,8 +1,10 @@
-import { and, eq } from "drizzle-orm";
+import { and, desc, eq } from "drizzle-orm";
 import { db } from "@/db";
-import { dietPlans, mealTicks, userDiet } from "@/db/schema";
+import { dietPlans, mealTicks, userDiet, weightLogs } from "@/db/schema";
+import { weeklyChange } from "@/domain/weight";
 import { toFa } from "@/lib/fa";
 import { requireUser } from "@/server/auth";
+import { WeightCard } from "./weight/WeightCard";
 
 /** «رژیم غذایی من»: today's meals and how many of them are ticked. */
 export default async function DietPage() {
@@ -21,6 +23,15 @@ export default async function DietPage() {
     .from(mealTicks)
     .where(and(eq(mealTicks.userId, user.id), eq(mealTicks.day, today)));
 
+  const logs = await db
+    .select({ kg: weightLogs.kg })
+    .from(weightLogs)
+    .where(eq(weightLogs.userId, user.id))
+    .orderBy(desc(weightLogs.loggedAt))
+    .limit(2);
+  const lastKg = logs[0]?.kg ?? null;
+  const change = lastKg === null ? null : weeklyChange(logs[1]?.kg ?? null, lastKg);
+
   return (
     <main className="flex flex-col gap-4 bg-bg p-4">
       <h1 className="text-xl font-bold text-ink">رژیم غذایی من</h1>
@@ -30,6 +41,7 @@ export default async function DietPage() {
           {toFa(ticks.length)} از {toFa(plan.meals.length)} وعده ثبت شده
         </p>
       </section>
+      <WeightCard lastKg={lastKg} change={change} />
     </main>
   );
 }
